@@ -22,3 +22,8 @@ Installation sur le firewall
 
 Début de Pfsense
 <img width="845" height="488" alt="image" src="https://github.com/user-attachments/assets/68591abf-8b18-411e-9903-3cce727ab84b" />
+
+
+mettre interface
+<img width="959" height="527" alt="image" src="https://github.com/user-attachments/assets/6463d10c-505a-4514-93d7-a2389e302611" />
+
