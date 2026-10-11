@@ -34,3 +34,4 @@ mettre interface
 hyperviseur 1
 
 <img width="1236" height="575" alt="image" src="https://github.com/user-attachments/assets/6de2a62a-0ff5-4097-a295-95cdc9acc539" />
+<img width="999" height="689" alt="image" src="https://github.com/user-attachments/assets/7aae4529-2183-409b-a56b-56c7c22597fd" />
