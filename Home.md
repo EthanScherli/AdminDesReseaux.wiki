@@ -1,1 +1,9 @@
-Welcome to the AdminDesReseaux wiki!
+1. Pfsense
+
+The first step is to install your firewall device. For now, it will only serve as a router, but it might be
+further configured as part of the security labs. It is also recommended to setup a VPN connection
+to ease your access to the infrastructure (without using the jump server). 
+
+1.1. Pfsense installation
+
+<img width="946" height="387" alt="image" src="https://github.com/user-attachments/assets/55b8aee0-3a6a-44a4-92e9-960982246065" />
