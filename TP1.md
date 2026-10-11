@@ -1,3 +1,6 @@
+Group : 21
+Names : Ethan Scherlippens, Léo Lelievre
+
 1. Pfsense
 
 The first step is to install your firewall device. For now, it will only serve as a router, but it might be
