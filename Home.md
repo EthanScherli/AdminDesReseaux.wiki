@@ -7,3 +7,8 @@ to ease your access to the infrastructure (without using the jump server).
 1.1. Pfsense installation
 
 <img width="946" height="387" alt="image" src="https://github.com/user-attachments/assets/55b8aee0-3a6a-44a4-92e9-960982246065" />
+
+Ajout des Ips
+
+<img width="940" height="906" alt="image" src="https://github.com/user-attachments/assets/d07bc194-c89f-4be8-ba39-34c5fa40282d" />
+
