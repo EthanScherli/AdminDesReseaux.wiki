@@ -18,3 +18,7 @@ Installation sur le firewall
 
 
 <img width="775" height="553" alt="image" src="https://github.com/user-attachments/assets/b9e84da1-300a-421a-9334-3cdee78113ca" />
+
+
+Début de Pfsense
+<img width="845" height="488" alt="image" src="https://github.com/user-attachments/assets/68591abf-8b18-411e-9903-3cce727ab84b" />
