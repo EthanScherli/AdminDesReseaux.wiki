@@ -10,5 +10,11 @@ to ease your access to the infrastructure (without using the jump server).
 
 Ajout des Ips
 
+
 <img width="940" height="906" alt="image" src="https://github.com/user-attachments/assets/d07bc194-c89f-4be8-ba39-34c5fa40282d" />
 
+
+Installation sur le firewall
+
+
+<img width="775" height="553" alt="image" src="https://github.com/user-attachments/assets/b9e84da1-300a-421a-9334-3cdee78113ca" />
