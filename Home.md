@@ -27,3 +27,5 @@ Début de Pfsense
 mettre interface
 <img width="959" height="527" alt="image" src="https://github.com/user-attachments/assets/6463d10c-505a-4514-93d7-a2389e302611" />
 
+<img width="949" height="519" alt="image" src="https://github.com/user-attachments/assets/a4b81cd2-092d-4b78-8ddc-afe629d42ade" />
+<img width="933" height="288" alt="image" src="https://github.com/user-attachments/assets/51220e00-c9ff-4c6a-b41e-645782fca6b7" />
