@@ -1,3 +1,6 @@
+Group : 21  
+Names : Ethan Scherlippens, Léo Lelievre  
+
 # TP2: Clustering et SAN
 ## Topology
 * We have 2 Proxmox hypervisors
@@ -14,4 +17,15 @@ Use the informations to join the second Datacenter hypervisor : cluster → join
 
 ### Configure cluster for network migration
 Datacenter → Options → Migration settings :  
-set type secure and network 10.250.1.0/24
+set type secure and network 10.250.1.0/24  
+
+## Configuring the SAN
+### Create a new iSCSI
+Datacenter → Storage → Add → iSCSI  
+Portal : 10.250.0.205  
+Node set to All
+### Create a new LVM
+Datacenter → Storage → Add → LVM  
+* set iSCSI disk as base storage
+* option : shared
+* node set to All
