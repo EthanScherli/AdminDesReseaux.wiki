@@ -9,6 +9,8 @@ Names : Ethan Scherlippens, Léo Lelievre
 * StuSan : network to connect storage and servers
 * VMStuNet : VM network
 
+<img width="1700" height="700" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />
+
 ## Cluster
 In the first hypervisor go to Datacenter → cluster → create cluster.  
 Named `cluster-21`.  
