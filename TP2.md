@@ -63,7 +63,9 @@ Names : Ethan Scherlippens, Léo Lelievre
 In the first hypervisor go to Datacenter → cluster → create cluster.  
 Named `cluster-21`.  
 Retrieve the informations to join the Datacenter : cluster → join information.  
-Use the informations to join the second Datacenter hypervisor : cluster → join cluster  
+Use the informations to join the second Datacenter hypervisor : cluster → join cluster
+
+<img width="1411" height="370" alt="image" src="https://github.com/user-attachments/assets/54a2b174-7110-42cf-a89d-8e20a618f974" />
 
 ### Configure cluster for network migration
 Datacenter → Options → Migration settings :  
