@@ -9,6 +9,7 @@ Names : Ethan Scherlippens, Léo Lelievre
 * StuSan : network to connect storage and servers
 * VMStuNet : VM network
 
+*StuMgm*
 | Machine| IP |
 | --- | --- |
 | hyps2101 | 172.31.80.21 |
@@ -16,10 +17,27 @@ Names : Ethan Scherlippens, Léo Lelievre
 | fwns2101 | 172.31.80.221 |
 | jmps0001 | 172.31.80.151 |
 
+*StuMig*
 | Machine | IP |
 | --- | --- |
 | hyps2101| 10.250.1.21|
 | hyps2102| 10.250.1.121|
+
+*HYPS2101*
+| Machine| Adresse Mac |
+| --- | --- |
+|StuMgm | BC:24:11:19:D5:D1 |
+| stuVmNet | BC:24:11:70:19:BF |
+| stuMig | BC:24:11:A5:28:1D |
+| stuSan | BC:24:11:D8:C1:E5 |
+
+*HYPS2102*
+| Machine| Adresse Mac |
+| --- | --- |
+|StuMgm | BC:24:11:F0:B6:EE |
+| stuVmNet | BC:24:11:D0:D5:93 |
+| stuMig | BC:24:11:8F:44:9C |
+| stuSan | BC:24:11:9B:C6:69 |
 
 
 <img width="1700" height="500" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />
