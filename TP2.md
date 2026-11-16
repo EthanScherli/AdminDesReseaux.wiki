@@ -9,6 +9,10 @@ Names : Ethan Scherlippens, Léo Lelievre
 * StuSan : network to connect storage and servers
 * VMStuNet : VM network
 
+
+<img width="1700" height="500" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />
+
+#
 *StuMgm*
 | Machine| IP |
 | --- | --- |
@@ -38,9 +42,6 @@ Names : Ethan Scherlippens, Léo Lelievre
 | stuVmNet | BC:24:11:D0:D5:93 |
 | stuMig | BC:24:11:8F:44:9C |
 | stuSan | BC:24:11:9B:C6:69 |
-
-
-<img width="1700" height="500" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />
 
 ## Cluster
 In the first hypervisor go to Datacenter → cluster → create cluster.  
