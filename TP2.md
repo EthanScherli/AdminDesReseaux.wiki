@@ -32,7 +32,7 @@ Names : Ethan Scherlippens, Léo Lelievre
 | --- | --- |
 | hyps2101| 10.250.0.21|
 | hyps2102| 10.250.0.121|
-
+#
 *HYPS2101*
 | Machine| Adresse Mac |
 | --- | --- |
@@ -41,6 +41,13 @@ Names : Ethan Scherlippens, Léo Lelievre
 | stuMig | BC:24:11:A5:28:1D |
 | stuSan | BC:24:11:D8:C1:E5 |
 
+
+
+
+<img width="1652" height="582" alt="image" src="https://github.com/user-attachments/assets/cc08b0aa-290a-464d-a740-bf1f0e73359e" />
+
+#
+
 *HYPS2102*
 | Machine| Adresse Mac |
 | --- | --- |
@@ -48,6 +55,9 @@ Names : Ethan Scherlippens, Léo Lelievre
 | stuVmNet | BC:24:11:D0:D5:93 |
 | stuMig | BC:24:11:8F:44:9C |
 | stuSan | BC:24:11:9B:C6:69 |
+
+<img width="1632" height="521" alt="image" src="https://github.com/user-attachments/assets/c9b49f19-a13a-447e-98c6-b4d44fd7668e" />
+
 
 ## Cluster
 In the first hypervisor go to Datacenter → cluster → create cluster.  
