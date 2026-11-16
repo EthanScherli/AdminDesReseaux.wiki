@@ -27,6 +27,13 @@ Names : Ethan Scherlippens, Léo Lelievre
 | hyps2101| 10.250.1.21|
 | hyps2102| 10.250.1.121|
 
+*StuSan*
+| Machine | IP |
+| --- | --- |
+| hyps2101| 10.250.0.21|
+| hyps2102| 10.250.0.121|
+| San | 10.250.0.205|
+
 *HYPS2101*
 | Machine| Adresse Mac |
 | --- | --- |
