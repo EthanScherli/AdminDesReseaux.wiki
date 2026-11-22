@@ -1,1 +1,60 @@
-a
+Group : 21  
+Names : Ethan Scherlippens, Léo Lelievre  
+
+# TP3: Active Directory
+## Topology
+* We have 2 Proxmox hypervisors
+* StuMgm : Administrator access
+* StuMig : VM migration traffic
+* StuSan : network to connect storage and servers
+* VMStuNet : VM network
+
+
+<img width="1700" height="500" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />
+
+#
+*StuMgm*
+| Machine| IP |
+| --- | --- |
+| hyps2101 | 172.31.80.21 |
+| hyps2102 | 172.31.80.121 |
+| fwns2101 | 172.31.80.221 |
+| jmps0001 | 172.31.80.151 |
+
+*StuMig*
+| Machine | IP |
+| --- | --- |
+| hyps2101| 10.250.1.21|
+| hyps2102| 10.250.1.121|
+
+*StuSan*
+| Machine | IP |
+| --- | --- |
+| hyps2101| 10.250.0.21|
+| hyps2102| 10.250.0.121|
+| San |10.250.0.205|
+#
+*HYPS2101*
+| Machine| Mac Address |
+| --- | --- |
+|StuMgm | BC:24:11:19:D5:D1 |
+| stuVmNet | BC:24:11:70:19:BF |
+| stuMig | BC:24:11:A5:28:1D |
+| stuSan | BC:24:11:D8:C1:E5 |
+
+
+
+
+<img width="1652" height="582" alt="image" src="https://github.com/user-attachments/assets/cc08b0aa-290a-464d-a740-bf1f0e73359e" />
+
+#
+
+*HYPS2102*
+| Machine| Mac Address |
+| --- | --- |
+|StuMgm | BC:24:11:F0:B6:EE |
+| stuVmNet | BC:24:11:D0:D5:93 |
+| stuMig | BC:24:11:8F:44:9C |
+| stuSan | BC:24:11:9B:C6:69 |
+
+<img width="1632" height="521" alt="image" src="https://github.com/user-attachments/assets/c9b49f19-a13a-447e-98c6-b4d44fd7668e" />
