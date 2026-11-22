@@ -84,4 +84,4 @@ Datacenter → Storage → Add → LVM
 * node set to All
 
 After the migration completed I try to ping the vm from one hypervisor to the other  
-<img width="2432" height="800" alt="image" src="https://github.com/user-attachments/assets/ab0642c9-404d-4e8f-a1bf-9c6343546202" />
+<img width="2432" height="1200" alt="image" src="https://github.com/user-attachments/assets/ab0642c9-404d-4e8f-a1bf-9c6343546202" />
