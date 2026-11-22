@@ -57,4 +57,41 @@ Names : Ethan Scherlippens, Léo Lelievre
 | stuMig | BC:24:11:8F:44:9C |
 | stuSan | BC:24:11:9B:C6:69 |
 
-<img width="1632" height="521" alt="image" src="https://github.com/user-attachments/assets/c9b49f19-a13a-447e-98c6-b4d44fd7668e" />
+
+<img width="1632" height="521" alt="image" src="https://github.com/user-attachments/assets/c9b49f19-a13a-447e-98c6-b4d44fd7668e" />  
+
+
+<img width="2558" height="908" alt="image" src="https://github.com/user-attachments/assets/05cc6821-211d-4c92-bd00-1b4866bae484" />  
+
+
+<img width="2551" height="918" alt="image" src="https://github.com/user-attachments/assets/775366ee-3e46-442d-b330-b5dd0cfbef7a" />  
+
+
+<img width="453" height="583" alt="image" src="https://github.com/user-attachments/assets/2337915c-d70e-4af3-a540-3cebb61d93ca" />  
+
+
+<img width="2556" height="691" alt="image" src="https://github.com/user-attachments/assets/a6dd2a66-1605-4e05-9b83-d6aa5b66585b" />  
+
+
+<img width="1773" height="777" alt="image" src="https://github.com/user-attachments/assets/723297ba-d05d-4b91-9d9a-f67ccdb96554" />
+
+
+<img width="1725" height="714" alt="image" src="https://github.com/user-attachments/assets/4b916b72-f978-4943-bf47-34a26c8d6afa" />
+
+
+<img width="1687" height="777" alt="image" src="https://github.com/user-attachments/assets/393c9039-0df9-45fb-85f9-cb016050d51c" />
+
+
+<img width="1095" height="852" alt="image" src="https://github.com/user-attachments/assets/0a0ef8ae-2241-4c24-8393-f23c1ce33a31" />
+
+
+<img width="594" height="675" alt="image" src="https://github.com/user-attachments/assets/ce7ba5fa-b1bd-478b-8118-4962e4f5f70b" />
+
+
+<img width="1852" height="737" alt="image" src="https://github.com/user-attachments/assets/9721b2c5-f7c2-40c6-a4c0-c07c2cbb0814" />
+
+
+<img width="836" height="633" alt="image" src="https://github.com/user-attachments/assets/923c404e-5b6d-429e-b1c9-420e2f42fc3d" />
+
+
+<img width="869" height="531" alt="image" src="https://github.com/user-attachments/assets/76c4292a-877d-4a12-a40f-0c43cf888477" />
