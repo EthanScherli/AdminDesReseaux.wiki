@@ -60,26 +60,37 @@ Names : Ethan Scherlippens, Léo Lelievre
 
 <img width="1632" height="521" alt="image" src="https://github.com/user-attachments/assets/c9b49f19-a13a-447e-98c6-b4d44fd7668e" />  
 
+# Cluster Storage Setup
 
 <img width="2558" height="908" alt="image" src="https://github.com/user-attachments/assets/05cc6821-211d-4c92-bd00-1b4866bae484" />  
 
+### Confirms the creation of the identical mount point
 
 <img width="2551" height="918" alt="image" src="https://github.com/user-attachments/assets/775366ee-3e46-442d-b330-b5dd0cfbef7a" />  
 
+### Cluster Storage Overview
 
 <img width="453" height="583" alt="image" src="https://github.com/user-attachments/assets/2337915c-d70e-4af3-a540-3cebb61d93ca" />  
 
 
 <img width="2556" height="691" alt="image" src="https://github.com/user-attachments/assets/a6dd2a66-1605-4e05-9b83-d6aa5b66585b" />  
 
-
+# pfSense Interfaces and Virtual Machines Configs
 <img width="1773" height="777" alt="image" src="https://github.com/user-attachments/assets/723297ba-d05d-4b91-9d9a-f67ccdb96554" />
-
 
 <img width="1725" height="714" alt="image" src="https://github.com/user-attachments/assets/4b916b72-f978-4943-bf47-34a26c8d6afa" />
 
 
 <img width="1687" height="777" alt="image" src="https://github.com/user-attachments/assets/393c9039-0df9-45fb-85f9-cb016050d51c" />
+
+# Windows Server 2025 Installation and Preparation
+
+
+1. Install Windows Server 2025 on your VM.
+2. Set the server name.
+3. Set the timezone to Brussels.
+4. Assign a static IP: 10.21.0.101.
+5. Set the DNS address.
 
 
 <img width="1095" height="852" alt="image" src="https://github.com/user-attachments/assets/0a0ef8ae-2241-4c24-8393-f23c1ce33a31" />
