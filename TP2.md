@@ -35,7 +35,7 @@ Names : Ethan Scherlippens, Léo Lelievre
 | San |10.250.0.205|
 #
 *HYPS2101*
-| Machine| Adresse Mac |
+| Machine| Mac Address |
 | --- | --- |
 |StuMgm | BC:24:11:19:D5:D1 |
 | stuVmNet | BC:24:11:70:19:BF |
@@ -50,7 +50,7 @@ Names : Ethan Scherlippens, Léo Lelievre
 #
 
 *HYPS2102*
-| Machine| Adresse Mac |
+| Machine| Mac Address |
 | --- | --- |
 |StuMgm | BC:24:11:F0:B6:EE |
 | stuVmNet | BC:24:11:D0:D5:93 |
