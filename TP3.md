@@ -104,6 +104,7 @@ Date : 22/11/2026
 
 <img width="836" height="633" alt="image" src="https://github.com/user-attachments/assets/923c404e-5b6d-429e-b1c9-420e2f42fc3d" />
 
+## Domain configuration 
 
 <img width="869" height="531" alt="image" src="https://github.com/user-attachments/assets/76c4292a-877d-4a12-a40f-0c43cf888477" />
 
@@ -111,3 +112,45 @@ Date : 22/11/2026
 
 <img width="827" height="438" alt="image" src="https://github.com/user-attachments/assets/e29c625a-9205-4d3c-ad48-5c03f31d51af" />
 
+OU user creation  
+
+<img width="504" height="412" alt="image" src="https://github.com/user-attachments/assets/f14b23f8-03cf-4d14-8580-36fb90cdace5" />
+
+
+<img width="1020" height="925" alt="image" src="https://github.com/user-attachments/assets/7d9a5307-a761-44f0-8e29-e79fc3f360f5" />
+
+
+<img width="1047" height="581" alt="image" src="https://github.com/user-attachments/assets/1949de16-baca-45d9-a260-f829377d1ed8" />
+
+
+<img width="1137" height="721" alt="image" src="https://github.com/user-attachments/assets/fce7feee-aada-4cda-81af-0356f2f93ed3" />
+
+
+<img width="780" height="454" alt="image" src="https://github.com/user-attachments/assets/7ffd0ed9-a3f3-45c2-98c8-b596f8aa1be4" />
+
+
+<img width="636" height="639" alt="image" src="https://github.com/user-attachments/assets/152940fc-4d09-474d-a095-b60f97414aed" />
+
+
+<img width="2224" height="934" alt="image" src="https://github.com/user-attachments/assets/7203b725-3ec6-42d8-9a37-dc7d304e0c6d" />
+
+## Questions
+1. What does the acronym "fsmo" stand for in this course? Briefly explain the
+associated concept.  
+FSMO stands for Flexible Single Master Operations. Active Directory works on multi-master mode. That means that changes can be made on any Domain Controller and are automatically replicated to all the other Domain Controllers. If 2 domain controllers modify the same object at the same time conflicts are resolved using version numbers and timestamps. But some operations are too risky for conflicts so FSMO has 5 unique roles : 
+- Schema Master : manages updates to the AD schema
+- Domain naming master : controls adding, removing, or renaming domains
+- RID master : Distributes pools of unique Relative ID (RID) to each DC so that every user, computer or group gets a unique security ID (SID)
+- PDC emulator : Acts as the central point for password changes, handles GPO.
+- Infrastructure master : Updates references when objects in its own domain are linked to objects in another domain.  
+2. What is a GPO? What is it for?  
+A GPO is a Group Policy Object. It allows administrators to centrally configure and enforce rules across the domain like setting password expiration policies for users. they are stored in the SYSVOL shared folder which is replicated between all domain controllers in the same domain. 
+3. In User Groups, what is the difference between a Security Group and a Distribution
+Group? What are the possible scopes of a Security Group and what does each
+scope mean?  
+Security Group is used to grant access rights and permissions on network ressources like shared folders.  
+Distribution Group is used when an email server is installed. It has an email address so that any message sent to the group is delivered to all its members and it cannot be used to give permmissions.  
+The scopes of the security group are : 
+- Domain-local Group : it is for users and groups from any domain. It can only be given permissions on resources in its owm domain like access to a shared folder
+- Global group : it is for users and groups from their own domain. Can be granted permissions on resources in any domain. It is used to group users that share the same role or function.  
+- Universal group : it is for users and groups from any domain with no limits. Can be given access to resources across every domain. But its use should be limited because it is widely replicated and increases network traffic
