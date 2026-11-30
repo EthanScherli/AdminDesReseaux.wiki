@@ -2,7 +2,7 @@
 
 **Group:** 21  
 **Names:** Ethan Scherlippens, Léo Lelievre  
-**Domain:** `entreprise.lab` (`WindowsServer`: `10.21.0.10` / `WindowsServer2`: `10.21.0.11`)
+**Domain:** `entreprise.lab` (`WindowsServer`: `10.21.0.10` / `WindowsServer2`: `10.21.0.11`)  
 **Date:** 30/11/2026
 ---
 
