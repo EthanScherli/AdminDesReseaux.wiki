@@ -2,8 +2,8 @@
 
 **Group:** 21  
 **Names:** Ethan Scherlippens, Léo Lelievre  
-**Domain:** `entreprise.lab` (`DC01`: `10.21.0.10` / `DC02`: `10.21.0.11`)
-
+**Domain:** `entreprise.lab` (`WindowsServer`: `10.21.0.10` / `WindowsServer2`: `10.21.0.11`)
+**Date:** 30/11/2026
 ---
 
 ## 1. FSMO Scenarios & Observations
@@ -11,20 +11,20 @@
 ### Schema Master
 
 * **Steps taken:**
-  * Shut down `DC01` (`10.21.0.10`), which holds the Schema Master role.
-  * On `DC02` (`10.21.0.11`), opened ADSI Edit (`adsiedit.msc`), connected to the **Schema** naming context, and tried to create a new attribute (`attributeSchema`).
+  * Shut down `WindowsServer` (`10.21.0.10`), which holds the Schema Master role.
+  * On `WindowsServer2` (`10.21.0.11`), opened ADSI Edit (`adsiedit.msc`), connected to the **Schema** naming context, and tried to create a new attribute (`attributeSchema`).
 * **What is observed:**
   * Creation fails immediately with an error stating that the server is not operational or that the Schema Master cannot be contacted.
 * **Why schema changes cannot be made:**
-  * Only one domain controller in the entire forest is allowed to modify the Active Directory schema (the **Schema Master**). When it is turned off, the schema becomes read-only on `DC02` to prevent structural conflicts between servers.
+  * Only one domain controller in the entire forest is allowed to modify the Active Directory schema (the **Schema Master**). When it is turned off, the schema becomes read-only on `WindowsServer2` to prevent structural conflicts between servers.
 
 ---
 
 ### Domain Naming Master
 
 * **Steps taken:**
-  * Shut down `DC01`, which holds the Domain Naming Master role.
-  * On `DC02`, opened **Active Directory Domains and Trusts** (`domain.msc`) and tried to add a new domain to the `entreprise.lab` forest.
+  * Shut down `WindowsServer`, which holds the Domain Naming Master role.
+  * On `WindowsServer2`, opened **Active Directory Domains and Trusts** (`domain.msc`) and tried to add a new domain to the `entreprise.lab` forest.
 * **What is observed:**
   * The tool displays an error stating that the Domain Naming Master cannot be contacted, and adding the new domain fails.
 * **Why the creation of the new domain fails:**
@@ -35,23 +35,23 @@
 ### RID Master
 
 * **Steps taken:**
-  * Shut down `DC01`, which holds the RID Master role.
-  * On `DC02`, opened **Active Directory Users and Computers** (`dsa.msc`) and created 10 new users.
+  * Shut down `WindowsServer`, which holds the RID Master role.
+  * On `WindowsServer2`, opened **Active Directory Users and Computers** (`dsa.msc`) and created 10 new users.
 * **What is observed:**
-  * Creating the 10 users succeeds as long as `DC02` still has RIDs left in its local pool (500 RIDs allocated during promotion).
+  * Creating the 10 users succeeds as long as `WindowsServer2` still has RIDs left in its local pool (500 RIDs allocated during promotion).
   * Once that local pool runs out, creation fails with an error stating that the directory service could not allocate a relative identifier (RID).
 * **Why new users might fail to create:**
-  * Every new security object (user, group, computer) must receive a unique SID based on a RID number. The **RID Master** distributes blocks of 500 RIDs to each domain controller to prevent duplicates. If `DC02` exhausts its block while the RID Master is offline, it can no longer create new accounts.
+  * Every new security object (user, group, computer) must receive a unique SID based on a RID number. The **RID Master** distributes blocks of 500 RIDs to each domain controller to prevent duplicates. If `WindowsServer2` exhausts its block while the RID Master is offline, it can no longer create new accounts.
 
 ---
 
 ### PDC Emulator
 
 * **Steps taken:**
-  * Shut down `DC01`, which holds the PDC Emulator role.
-  * On `DC02`, changed a user's password and checked replication status with `repadmin /showrepl`.
+  * Shut down `WindowsServer`, which holds the PDC Emulator role.
+  * On `WindowsServer2`, changed a user's password and checked replication status with `repadmin /showrepl`.
 * **What is observed:**
-  * The password change is saved locally on `DC02`, but replication to `DC01` fails (RPC server unavailable).
+  * The password change is saved locally on `WindowsServer2`, but replication to `WindowsServer` fails (RPC server unavailable).
   * If a client tries to log in against another domain controller that has not received normal replication yet, authentication with the new password fails.
 * **Why password changes might fail:**
   * The **PDC Emulator** receives urgent password updates first and acts as the reference when another domain controller receives an unrecognized password. When it is turned off, immediate password synchronization (as well as domain NTP time synchronization) is interrupted.
@@ -61,7 +61,7 @@
 ### Infrastructure Master
 
 * **Steps taken:**
-  * Shut down `DC01`, which holds the Infrastructure Master role.
+  * Shut down `WindowsServer`, which holds the Infrastructure Master role.
   * Moved a user between two different domains in the forest, then checked references to the moved object in **ADSI Edit** (`adsiedit.msc`).
 * **What is observed:**
   * In the other domain (for example, inside a group's `member` attribute), the reference to the moved user still points to its old Distinguished Name (DN) and is not updated.
@@ -70,20 +70,20 @@
 
 ---
 
-### Failover (Switching Two FSMO Roles to `DC02`)
+### Failover (Switching Two FSMO Roles to `WindowsServer2`)
 
-To cleanly transfer two roles (for example, **RID Master** and **PDC Emulator**) from `DC01` to `DC02` while both servers are online:
+To cleanly transfer two roles (for example, **RID Master** and **PDC Emulator**) from `WindowsServer` to `WindowsServer2` while both servers are online:
 
-1. **Check current role holders** in Command Prompt (`cmd`) on `DC02`:
+1. **Check current role holders** in Command Prompt (`cmd`) on `WindowsServer2`:
    ```cmd
    netdom query fsmo
    ```
-2. **Transfer the roles via PowerShell** (run as Administrator on `DC02`):
+2. **Transfer the roles via PowerShell** (run as Administrator on `WindowsServer2`):
    ```powershell
-   Move-ADDirectoryServerOperationMasterRole -Identity "DC02" -OperationMasterRole PDCEmulator,RIDMaster
+   Move-ADDirectoryServerOperationMasterRole -Identity "WindowsServer2" -OperationMasterRole PDCEmulator,RIDMaster
    ```
-   *(Using the GUI: open **Active Directory Users and Computers**, right-click `entreprise.lab` -> **Change Domain Controller...** and select `DC02`, then right-click `entreprise.lab` -> **Operations Masters...** and click **Change** under the **RID** and **PDC** tabs.)*
-3. **Verify the failover** with `netdom query fsmo`: `PDCEmulator` and `RIDMaster` now point to `DC02`, while the other three roles remain on `DC01`.
+   *(Using the GUI: open **Active Directory Users and Computers**, right-click `entreprise.lab` -> **Change Domain Controller...** and select `WindowsServer2`, then right-click `entreprise.lab` -> **Operations Masters...** and click **Change** under the **RID** and **PDC** tabs.)*
+3. **Verify the failover** with `netdom query fsmo`: `PDCEmulator` and `RIDMaster` now point to `WindowsServer2`, while the other three roles remain on `WindwosServer`.
 
 ---
 
@@ -118,16 +118,16 @@ To cleanly transfer two roles (for example, **RID Master** and **PDC Emulator**)
    repadmin /replsummary
    ```
 3. **Case 1 — Normal transfer (both domain controllers are online):**
-   Run in PowerShell (as Administrator) on the target domain controller (`DC02`):
+   Run in PowerShell (as Administrator) on the target domain controller (`WindowsServer2`):
    ```powershell
-   Move-ADDirectoryServerOperationMasterRole -Identity "DC02" -OperationMasterRole PDCEmulator,RIDMaster,InfrastructureMaster,SchemaMaster,DomainNamingMaster
+   Move-ADDirectoryServerOperationMasterRole -Identity "WindowsServer2" -OperationMasterRole PDCEmulator,RIDMaster,InfrastructureMaster,SchemaMaster,DomainNamingMaster
    ```
    *(Only list the roles you want to move.)*
 4. **Case 2 — Forced seizure (the original domain controller is permanently offline):**
    Add the `-Force` parameter to the command above:
    ```powershell
-   Move-ADDirectoryServerOperationMasterRole -Identity "DC02" -OperationMasterRole PDCEmulator,RIDMaster -Force
+   Move-ADDirectoryServerOperationMasterRole -Identity "WindowsServer2" -OperationMasterRole PDCEmulator,RIDMaster -Force
    ```
    *(Important: never power the old server back on in the network after seizing its roles.)*
 5. **Verify the final result:**
-   Run `netdom query fsmo` and `repadmin /replsummary` again to confirm that the roles now point to `DC02` and that no replication errors appear.
+   Run `netdom query fsmo` and `repadmin /replsummary` again to confirm that the roles now point to `WindowsServer2` and that no replication errors appear.
