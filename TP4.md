@@ -1,133 +1,81 @@
 # Lab 4: Active Directory & FSMO Roles
 
-**Group:** 21  
-**Names:** Ethan Scherlippens, Léo Lelievre  
-**Domain:** `entreprise.lab` (`WindowsServer`: `10.21.0.10` / `WindowsServer2`: `10.21.0.11`)  
-**Date:** 30/11/2026
----
+Group: 21  
+Names: Ethan Scherlippens, Léo Lelievre  
+Domain: `entreprise.lab` (`WindowsServer`: `10.21.0.10` / `WindowsServer2`: `10.21.0.11`)  
+Date: 30/11/2026
 
 ## 1. FSMO Scenarios & Observations
 
 ### Schema Master
-
-* **Steps taken:**
-  * Shut down `WindowsServer` (`10.21.0.10`), which holds the Schema Master role.
-  * On `WindowsServer2` (`10.21.0.11`), opened ADSI Edit (`adsiedit.msc`), connected to the **Schema** naming context, and tried to create a new attribute (`attributeSchema`).
-* **What is observed:**
-  * Creation fails immediately with an error stating that the server is not operational or that the Schema Master cannot be contacted.
-* **Why schema changes cannot be made:**
-  * Only one domain controller in the entire forest is allowed to modify the Active Directory schema (the **Schema Master**). When it is turned off, the schema becomes read-only on `WindowsServer2` to prevent structural conflicts between servers.
-
----
+- **Test:** Shut down `WindowsServer` (`10.21.0.10`), opened ADSI Edit (`adsiedit.msc`) on `WindowsServer2` (`10.21.0.11`), connected to the **Schema** context, and tried to create a new `attributeSchema`.
+- **Result:** Fails immediately (server not operational / Schema Master unreachable). Only the Schema Master can modify the AD schema.
 
 ### Domain Naming Master
-
-* **Steps taken:**
-  * Shut down `WindowsServer`, which holds the Domain Naming Master role.
-  * On `WindowsServer2`, opened **Active Directory Domains and Trusts** (`domain.msc`) and tried to add a new domain to the `entreprise.lab` forest.
-* **What is observed:**
-  * The tool displays an error stating that the Domain Naming Master cannot be contacted, and adding the new domain fails.
-* **Why the creation of the new domain fails:**
-  * The **Domain Naming Master** is the only server authorized to add or remove domains in the forest to guarantee that each domain name remains unique. Without it, no changes can be made to the list of domains.
-
----
+- **Test:** Shut down `WindowsServer`, opened **Active Directory Domains and Trusts** (`domain.msc`) on `WindowsServer2`, and tried to add a new domain to `entreprise.lab`.
+- **Result:** Fails with an error stating the Domain Naming Master cannot be contacted. No domains can be added or removed from the forest without this role.
 
 ### RID Master
-
-* **Steps taken:**
-  * Shut down `WindowsServer`, which holds the RID Master role.
-  * On `WindowsServer2`, opened **Active Directory Users and Computers** (`dsa.msc`) and created 10 new users.
-* **What is observed:**
-  * Creating the 10 users succeeds as long as `WindowsServer2` still has RIDs left in its local pool (500 RIDs allocated during promotion).
-  * Once that local pool runs out, creation fails with an error stating that the directory service could not allocate a relative identifier (RID).
-* **Why new users might fail to create:**
-  * Every new security object (user, group, computer) must receive a unique SID based on a RID number. The **RID Master** distributes blocks of 500 RIDs to each domain controller to prevent duplicates. If `WindowsServer2` exhausts its block while the RID Master is offline, it can no longer create new accounts.
-
----
+- **Test:** Shut down `WindowsServer`, opened **Active Directory Users and Computers** (`dsa.msc`) on `WindowsServer2`, and created 10 new users.
+- **Result:** Works fine at first because `WindowsServer2` still has RIDs left in its pool (500 allocated). Once that pool runs out, user creation fails because no new RIDs can be allocated to generate unique SIDs.
 
 ### PDC Emulator
-
-* **Steps taken:**
-  * Shut down `WindowsServer`, which holds the PDC Emulator role.
-  * On `WindowsServer2`, changed a user's password and checked replication status with `repadmin /showrepl`.
-* **What is observed:**
-  * The password change is saved locally on `WindowsServer2`, but replication to `WindowsServer` fails (RPC server unavailable).
-  * If a client tries to log in against another domain controller that has not received normal replication yet, authentication with the new password fails.
-* **Why password changes might fail:**
-  * The **PDC Emulator** receives urgent password updates first and acts as the reference when another domain controller receives an unrecognized password. When it is turned off, immediate password synchronization (as well as domain NTP time synchronization) is interrupted.
-
----
+- **Test:** Shut down `WindowsServer`, changed a user's password on `WindowsServer2`, and checked replication with `repadmin /showrepl`.
+- **Result:** The password changes locally on `WindowsServer2`, but replication fails (`RPC server unavailable`). Urgent password updates and domain NTP time sync stop working.
 
 ### Infrastructure Master
+- **Test:** Shut down `WindowsServer`, moved a user between two domains in the forest, and checked the object references in `adsiedit.msc`.
+- **Result:** Cross-domain group still point to the user's old Name because the Infrastructure Master isn't online to update cross-domain references.
 
-* **Steps taken:**
-  * Shut down `WindowsServer`, which holds the Infrastructure Master role.
-  * Moved a user between two different domains in the forest, then checked references to the moved object in **ADSI Edit** (`adsiedit.msc`).
-* **What is observed:**
-  * In the other domain (for example, inside a group's `member` attribute), the reference to the moved user still points to its old Distinguished Name (DN) and is not updated.
-* **Why references to moved objects are not updated correctly:**
-  * The **Infrastructure Master** is responsible for updating references to objects coming from another domain when they are moved or renamed. Because it is turned off, cross-domain links remain stuck with outdated information.
+### Failover (Transferring 2 Roles to `WindowsServer2`)
+With both servers online, we transferred **RID Master** and **PDC Emulator** to `WindowsServer2`:
 
----
-
-### Failover (Switching Two FSMO Roles to `WindowsServer2`)
-
-To cleanly transfer two roles (for example, **RID Master** and **PDC Emulator**) from `WindowsServer` to `WindowsServer2` while both servers are online:
-
-1. **Check current role holders** in Command Prompt (`cmd`) on `WindowsServer2`:
+1. Checked current role owners:
    ```cmd
    netdom query fsmo
    ```
-2. **Transfer the roles via PowerShell** (run as Administrator on `WindowsServer2`):
-   ```powershell
-   Move-ADDirectoryServerOperationMasterRole -Identity "WindowsServer2" -OperationMasterRole PDCEmulator,RIDMaster
-   ```
-   *(Using the GUI: open **Active Directory Users and Computers**, right-click `entreprise.lab` -> **Change Domain Controller...** and select `WindowsServer2`, then right-click `entreprise.lab` -> **Operations Masters...** and click **Change** under the **RID** and **PDC** tabs.)*
-3. **Verify the failover** with `netdom query fsmo`: `PDCEmulator` and `RIDMaster` now point to `WindowsServer2`, while the other three roles remain on `WindwosServer`.
+2. via `dsa.msc` -> right-click `entreprise.lab` -> **Change Domain Controller** -> **Operations Masters**.)*
+3. Verified with `netdom query fsmo`: `PDCEmulator` and `RIDMaster` now point to `WindowsServer2`, while the other 3 roles remain on `WindowsServer`.
 
 ---
 
 ## 2. Questions
 
 ### 1. What are the impacts of each FSMO role crashing?
-
-* **Schema Master:** No immediate impact on users, but it becomes impossible to modify the Active Directory schema (for example, when installing an application that extends the directory).
-* **Domain Naming Master:** No immediate impact on daily operations, but it becomes impossible to add or remove a domain in the forest.
-* **RID Master:** No impact as long as other domain controllers still have RIDs in their local pool. Once their pool is empty, no new users, groups, or computers can be created.
-* **PDC Emulator:** Direct impact on production: loss of urgent password replication, possible login failures on other domain controllers, inability to edit GPOs, and loss of domain NTP time synchronization.
-* **Infrastructure Master:** No impact in a single-domain environment. In a multi-domain forest, object moves or renames are no longer updated in groups located in other domains.
+- **Schema Master:** No impact on users, but schema updates (like installing apps that extend AD) are blocked.
+- **Domain Naming Master:** No impact on operations, but you can't add or remove domains in the forest.
+- **RID Master:** No impact until existing DCs run out of their local 500-RID pool; after that, no new users, groups, or computers can be created.
+- **PDC Emulator:** Immediate impact — urgent password replication stops, logins on other DCs can fail, GPO edits fail, and domain NTP time sync breaks.
+- **Infrastructure Master:** No impact in a single-domain setup. In a multi-domain forest, moved or renamed objects keep outdated references in groups from other domains.
 
 ### 2. What strategies could you put in place to minimize these impacts in an organization?
-
-* **Deploy at least two domain controllers:** Distribute load and keep a standby server ready to take over roles in case of hardware failure.
-* **Enable DNS and Global Catalog (GC) on domain controllers:** Ensures continuous name resolution and avoids Infrastructure Master synchronization issues.
-* **Monitor replication and server health:** Regularly check replication (`repadmin /replsummary`) and domain controller availability using a monitoring tool.
-* **Perform regular backups:** Schedule regular **System State** backups of domain controllers to allow directory recovery.
-* **Document a recovery procedure:** Maintain a clear procedure explaining how to cleanly transfer roles during planned maintenance and how to seize them (`Seize`) if a domain controller is permanently lost.
+- **Deploy at least two DCs:** Avoids a single point of failure and keeps AD authentication running if one server crashes.
+- **Enable DNS on DCs:** Keeps name resolution working.
+- **Monitor replication and DC health:** Regularly check `repadmin /replsummary` and server availability.
+- **Schedule System State backups:** Allows restoring Active Directory if a domain controller is permanently lost.
+- **Keep a recovery procedure:** Document how to transfer roles cleanly during maintenance vs. force-seize them in an emergency.
 
 ---
 
 ## 3. IT Procedure: Switching FSMO Roles Between Domain Controllers
 
-1. **Identify which server currently holds the roles:**
+1. **Check current role holders:**
    ```cmd
    netdom query fsmo
    ```
-2. **Verify that replication between both domain controllers is healthy:**
+2. **Check replication health:**
    ```cmd
    repadmin /replsummary
    ```
-3. **Case 1 — Normal transfer (both domain controllers are online):**
-   Run in PowerShell (as Administrator) on the target domain controller (`WindowsServer2`):
+3. **Case 1 — Normal transfer (both DCs online)** — run in PowerShell (Admin) on `WindowsServer2`:
    ```powershell
    Move-ADDirectoryServerOperationMasterRole -Identity "WindowsServer2" -OperationMasterRole PDCEmulator,RIDMaster,InfrastructureMaster,SchemaMaster,DomainNamingMaster
    ```
-   *(Only list the roles you want to move.)*
-4. **Case 2 — Forced seizure (the original domain controller is permanently offline):**
-   Add the `-Force` parameter to the command above:
+   *(Only list the roles you actually want to move.)*
+4. **Case 2 — Forced seizure (source DC permanently offline)** — add `-Force`:
    ```powershell
    Move-ADDirectoryServerOperationMasterRole -Identity "WindowsServer2" -OperationMasterRole PDCEmulator,RIDMaster -Force
    ```
-   *(Important: never power the old server back on in the network after seizing its roles.)*
-5. **Verify the final result:**
-   Run `netdom query fsmo` and `repadmin /replsummary` again to confirm that the roles now point to `WindowsServer2` and that no replication errors appear.
+   don't reconnect the old server to the network after seizing its roles.)*
+5. **Confirm the switch:**
+   Run `netdom query fsmo` and `repadmin /replsummary` again to verify that the roles point to `WindowsServer2` and that there are no replication errors.
