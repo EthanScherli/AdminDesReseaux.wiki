@@ -20,6 +20,9 @@ Date: 30/11/2026
 
 <img width="1290" height="496" alt="image" src="https://github.com/user-attachments/assets/d9800a12-587d-4102-a532-a233d0723835" />
 
+<img width="474" height="550" alt="image" src="https://github.com/user-attachments/assets/6f53d499-87c7-4a17-a0a3-958b3c5c0ea4" />
+
+
 
 ### RID Master
 - **Test:** Shut down `WindowsServer`, opened **Active Directory Users and Computers** (`dsa.msc`) on `WindowsServer2`, and created 10 new users.
