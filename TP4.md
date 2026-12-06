@@ -18,6 +18,9 @@ Date: 30/11/2026
 - **Test:** Shut down `WindowsServer`, opened **Active Directory Domains and Trusts** (`domain.msc`) on `WindowsServer2`, and tried to add a new domain to `entreprise.lab`.
 - **Result:** Fails with an error stating the Domain Naming Master cannot be contacted. No domains can be added or removed from the forest without this role.
 
+<img width="1290" height="496" alt="image" src="https://github.com/user-attachments/assets/d9800a12-587d-4102-a532-a233d0723835" />
+
+
 ### RID Master
 - **Test:** Shut down `WindowsServer`, opened **Active Directory Users and Computers** (`dsa.msc`) on `WindowsServer2`, and created 10 new users.
 - **Result:** Works fine at first because `WindowsServer2` still has RIDs left in its pool (500 allocated). Once that pool runs out, user creation fails because no new RIDs can be allocated to generate unique SIDs.
