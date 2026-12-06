@@ -11,6 +11,9 @@ Date: 30/11/2026
 - **Test:** Shut down `WindowsServer` (`10.21.0.10`), opened ADSI Edit (`adsiedit.msc`) on `WindowsServer2` (`10.21.0.11`), connected to the **Schema** context, and tried to create a new `attributeSchema`.
 - **Result:** Fails immediately (server not operational / Schema Master unreachable). Only the Schema Master can modify the AD schema.
 
+<img width="1038" height="718" alt="image" src="https://github.com/user-attachments/assets/ad2ae958-da7d-49b1-8dbe-660892cd30bf" />
+
+
 ### Domain Naming Master
 - **Test:** Shut down `WindowsServer`, opened **Active Directory Domains and Trusts** (`domain.msc`) on `WindowsServer2`, and tried to add a new domain to `entreprise.lab`.
 - **Result:** Fails with an error stating the Domain Naming Master cannot be contacted. No domains can be added or removed from the forest without this role.
