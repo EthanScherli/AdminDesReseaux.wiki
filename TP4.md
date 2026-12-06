@@ -35,6 +35,9 @@ Date: 30/11/2026
 - **Test:** Shut down `WindowsServer`, changed a user's password on `WindowsServer2`, and checked replication with `repadmin /showrepl`.
 - **Result:** The password changes locally on `WindowsServer2`, but replication fails (`RPC server unavailable`). Urgent password updates and domain NTP time sync stop working.
 
+<img width="1289" height="724" alt="image" src="https://github.com/user-attachments/assets/939a81c0-2ec7-42a5-a169-b9d1ce3824f2" />
+
+
 ### Infrastructure Master
 - **Test:** Shut down `WindowsServer`, moved a user between two domains in the forest, and checked the object references in `adsiedit.msc`.
 - **Result:** Cross-domain group still point to the user's old Name because the Infrastructure Master isn't online to update cross-domain references.
