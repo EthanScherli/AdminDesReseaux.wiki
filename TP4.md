@@ -28,6 +28,9 @@ Date: 30/11/2026
 - **Test:** Shut down `WindowsServer`, opened **Active Directory Users and Computers** (`dsa.msc`) on `WindowsServer2`, and created 10 new users.
 - **Result:** Works fine at first because `WindowsServer2` still has RIDs left in its pool (500 allocated). Once that pool runs out, user creation fails because no new RIDs can be allocated to generate unique SIDs.
 
+<img width="939" height="536" alt="image" src="https://github.com/user-attachments/assets/75df9a5b-14a2-4390-bc44-a189c03b9bc6" />
+
+
 ### PDC Emulator
 - **Test:** Shut down `WindowsServer`, changed a user's password on `WindowsServer2`, and checked replication with `repadmin /showrepl`.
 - **Result:** The password changes locally on `WindowsServer2`, but replication fails (`RPC server unavailable`). Urgent password updates and domain NTP time sync stop working.
