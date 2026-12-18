@@ -1,6 +1,6 @@
 # SNMP Monitoring with LibreNMS
-Group 21
-Names: Scherlippens Ethan, Lelievre Léo
+Group 21  
+Names: Scherlippens Ethan, Lelievre Léo  
 ## 1. Infrastructure
 
 <img width="1700" height="500" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />  
