@@ -1,6 +1,10 @@
 # SNMP Monitoring with LibreNMS
-
+Group 21
+Names: Scherlippens Ethan, Lelievre Léo
 ## 1. Infrastructure
+
+<img width="1700" height="500" alt="topologie_admin" src="https://github.com/user-attachments/assets/e6a90d8c-3291-4215-9602-dedc47001f25" />  
+
 
 | Host | IP | Role |
 | :--- | :--- | :--- |
@@ -77,7 +81,7 @@ The devices are now Up.
 
 ## 5. Wireshark Capture
 
-We can't access the wireshark capture and we can't install new things on the hypervisor.
+We could not complete the Wireshark analysis because transferring the `.pcap` capture file from the Proxmox node to a local machine running Wireshark failed with Connection closed. As the hypervisors have no graphical interface, Wireshark could not be used directly on them.
 
 ## 6. Important SNMP terms
 
@@ -86,7 +90,13 @@ We can't access the wireshark capture and we can't install new things on the hyp
 * SNMPv3 benefits : Authentication SHA-256, Integrity and Encryption AES / encryptedPDU using USM
 * SNMP Traps : Asynchronous messages from the host to the monitoring server on UDP 162
 
-## 7. Sources
+## 7. Management
+
+To manage the infrastructure you can use  
+docker compose : ps, restart, pull, upp -d.
+systemctl : status, restart snmpd.
+
+## 8. Sources
 
 LibreNMS Docs : https://docs.librenms.org/Installation/Docker/  
 LibreNMS Repo : https://github.com/librenms/docker  
