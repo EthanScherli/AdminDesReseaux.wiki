@@ -12,6 +12,43 @@ Names: Scherlippens Ethan, Lelievre Léo
 | hyps2102 | 172.31.80.121 | Proxmox VE 7.0.2-6 hypervisor |
 | librenms | 10.21.0.110 / 172.31.80.221:8000 | LibreNMS server |
 
+*StuMgm*
+| Machine| IP |
+| --- | --- |
+| hyps2101 | 172.31.80.21 |
+| hyps2102 | 172.31.80.121 |
+| fwns2101 | 172.31.80.221 |
+| jmps0001 | 172.31.80.151 |
+
+*StuMig*
+| Machine | IP |
+| --- | --- |
+| hyps2101| 10.250.1.21|
+| hyps2102| 10.250.1.121|
+
+*StuSan*
+| Machine | IP |
+| --- | --- |
+| hyps2101| 10.250.0.21|
+| hyps2102| 10.250.0.121|
+| San |10.250.0.205|
+#
+*HYPS2101*
+| Machine| Mac Address |
+| --- | --- |
+|StuMgm | BC:24:11:19:D5:D1 |
+| stuVmNet | BC:24:11:70:19:BF |
+| stuMig | BC:24:11:A5:28:1D |
+| stuSan | BC:24:11:D8:C1:E5 |
+
+*HYPS2102*
+| Machine| Mac Address |
+| --- | --- |
+|StuMgm | BC:24:11:F0:B6:EE |
+| stuVmNet | BC:24:11:D0:D5:93 |
+| stuMig | BC:24:11:8F:44:9C |
+| stuSan | BC:24:11:9B:C6:69 |
+
 ### pfSense NAT & Firewall
 
 * Port Forward (MGM): TCP * -> MGM address:8000 to 10.21.0.110:8000
